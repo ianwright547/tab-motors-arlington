@@ -16,7 +16,7 @@ export const reviews: Review[] = [
   {"author": "Charles Ellis", "city": "Arlington", "when": "2 months ago", "text": "Ahmed the manager is the best quick service quick help"},
 ];
 
-export const ratingValue = "4.9";
-/** Public Google profile checked November 4, 2026. A maintained snapshot. */
-export const reviewCount = "72";
-export const reviewsCheckedOn = "November 4, 2026";
+export const ratingValue = "4.8";
+/** Public Google profile checked December 26, 2026. A maintained snapshot. */
+export const reviewCount = "80";
+export const reviewsCheckedOn = "December 26, 2026";

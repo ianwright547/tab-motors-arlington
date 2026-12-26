@@ -1,5 +1,4 @@
 import { services } from "@/lib/services";
-import { ratingValue, reviewCount, reviews } from "@/lib/reviews";
 import { openingHoursSpecification, site } from "@/lib/site";
 
 /**
@@ -11,9 +10,8 @@ import { openingHoursSpecification, site } from "@/lib/site";
  * this business is at the Arlington address — which is the clearest signal we
  * can give that it isn't the DC shop with the same name.
  *
- * Deliberately omitted: aggregateRating. Star ratings in markup have to come
- * from real, verifiable reviews. Inventing them is both dishonest and a
- * violation of Google's structured data policies.
+ * Google reviews stay in the visible review section. The business does not
+ * collect those ratings directly, so they are excluded from its schema.
  */
 export function LocalBusinessSchema() {
   const data = {
@@ -36,20 +34,6 @@ export function LocalBusinessSchema() {
     openingHoursSpecification: openingHoursSpecification(),
     hasMap: "https://www.google.com/maps?cid=17977745112928299237",
     areaServed: site.serviceArea.map((area) => ({ "@type": "Place", name: area })),
-    // Real, verifiable Google reviews carried over from the SEO build — quoted
-    // word-for-word, never invented.
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount,
-      bestRating: "5",
-    },
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.author },
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-      reviewBody: r.text,
-    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Auto repair services",
