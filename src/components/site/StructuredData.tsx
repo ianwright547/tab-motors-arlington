@@ -34,9 +34,7 @@ export function LocalBusinessSchema() {
       addressCountry: site.address.country,
     },
     openingHoursSpecification: openingHoursSpecification(),
-    // Points at the same address the Contact page links to, so the markup and
-    // the visible map button can never drift apart.
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${site.address.mapsQuery}`,
+    hasMap: "https://www.google.com/maps?cid=17977745112928299237",
     areaServed: site.serviceArea.map((area) => ({ "@type": "Place", name: area })),
     // Real, verifiable Google reviews carried over from the SEO build — quoted
     // word-for-word, never invented.
