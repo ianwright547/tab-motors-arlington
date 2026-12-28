@@ -46,14 +46,16 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = otherPosts(post.slug, 3);
-  const relatedServices = ["Inspections", "Brakes", "Diagnostics"].includes(
-    post.category,
-  )
-    ? services.filter((service) => service.relatedPosts.includes(post.slug)).slice(0, 3)
-    : [];
+  const relatedServices = services
+    .filter((service) => service.relatedPosts.includes(post.slug))
+    .slice(0, 3);
+  const inspection = relatedServices.some((service) => service.inspection);
   const quoteService =
-    relatedServices.find((service) => service.slug === "engine-diagnostics") ??
-    (relatedServices.length === 1 ? relatedServices[0] : undefined);
+    relatedServices.length === 1
+      ? relatedServices[0]
+      : post.slug === "failed-virginia-emissions"
+        ? relatedServices.find((service) => service.slug === "engine-diagnostics")
+        : undefined;
   const quoteHref = quoteService
     ? `/quote?service=${quoteService.slug}`
     : "/quote";
@@ -107,9 +109,9 @@ export default async function BlogPostPage({
               </h2>
               <p className="mt-3 leading-relaxed text-ink-700">
                 TAB Motors is at {site.address.street} in North Arlington.
-                Tell us your vehicle and the symptom, or what your inspection
-                report says. We review requests during shop hours and confirm
-                the next step before any repair work.
+                {" "}{inspection
+                  ? "Call to check the inspection line. If your car failed, have the report handy so we can discuss the items listed."
+                  : "Tell us the year, make and model, what changed and when you first noticed it. We’ll discuss the next step during shop hours."}
               </p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {relatedServices.map((service) => (
@@ -135,8 +137,8 @@ export default async function BlogPostPage({
                 </ButtonLink>
               </div>
               <p className="mt-3 text-sm text-ink-600">
-                A request is not a confirmed appointment. Call before travelling
-                for an inspection to check inspector availability.
+                A request is not a confirmed appointment.
+                {inspection && " Call before you travel to confirm an inspector is available."}
               </p>
             </section>
           )}

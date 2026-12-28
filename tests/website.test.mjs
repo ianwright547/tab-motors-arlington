@@ -15,7 +15,7 @@ registerHooks({
 });
 
 const { default: config } = await import("../next.config.ts");
-const { services } = await import("../src/lib/services.ts");
+const { services, otherServices } = await import("../src/lib/services.ts");
 const { areas } = await import("../src/lib/areas.ts");
 const { posts } = await import("../src/lib/blog.ts");
 const { quoteFormSchema, stepSchemas, TOTAL_STEPS } =
@@ -223,4 +223,16 @@ test("every article has a valid date, and related articles exist", () => {
   for (const service of services) {
     for (const slug of service.relatedPosts) assert.ok(slugs.has(slug), `${service.slug}: ${slug}`);
   }
+});
+
+test("every article has a service path and related repairs exclude the current page", () => {
+  for (const post of posts) {
+    assert.ok(services.some((service) => service.relatedPosts.includes(post.slug)), post.slug);
+  }
+  for (const service of services) {
+    const related = otherServices(service.slug).map((item) => item.slug);
+    assert.equal(new Set(related).size, 6);
+    assert.ok(!related.includes(service.slug));
+  }
+  assert.ok(otherServices("brake-repair").some((item) => item.slug === "suspension-steering"));
 });

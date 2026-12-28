@@ -471,7 +471,15 @@ export function getService(slug: string): Service | undefined {
 }
 
 export function otherServices(slug: string, limit = 6): Service[] {
-  return services.filter((s) => s.slug !== slug).slice(0, limit);
+  const current = getService(slug);
+  if (!current) return [];
+  const relevance = (service: Service) =>
+    Number(service.group === current.group) +
+    2 * Number(service.relatedPosts.some((post) => current.relatedPosts.includes(post)));
+  return services
+    .filter((service) => service !== current)
+    .sort((a, b) => relevance(b) - relevance(a))
+    .slice(0, limit);
 }
 
 export const featuredServices = services.filter((s) => s.featured);

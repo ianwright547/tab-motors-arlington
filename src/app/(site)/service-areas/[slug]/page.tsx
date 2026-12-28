@@ -44,7 +44,17 @@ export default async function ServiceAreaPage({
   const area = getArea(slug);
   if (!area) notFound();
 
-  const popular = services.slice(0, 6);
+  const concerns: Record<string, string> = {
+    "virginia-state-inspection": "My inspection sticker is due",
+    "virginia-emissions-inspection": "My renewal notice says emissions",
+    "engine-diagnostics": "My check engine light is on",
+    "battery-alternator-starter": "My car clicks or won’t start",
+    "brake-repair": "My brakes squeal or pulse",
+    "tire-wheel-service": "My tire pressure light is on",
+    "cooling-ac-service": "My AC blows warm air",
+    "oil-change": "My oil service is due",
+  };
+  const popular = services.filter((service) => concerns[service.slug]);
 
   const trail = [
     { label: "Service Areas", href: "/service-areas" },
@@ -72,6 +82,17 @@ export default async function ServiceAreaPage({
             {area.slug === "arlington" ? " around Arlington" : ` coming to us from ${area.name}`}.
           </p>
 
+          <div className="mb-8 flex flex-wrap gap-3">
+            <ButtonAnchor href={telHref(site.phone.e164)}>
+              <Phone className="size-4" aria-hidden />
+              Call {site.phone.display}
+            </ButtonAnchor>
+            <ButtonAnchor href={`https://www.google.com/maps/dir/?api=1&destination=${site.address.mapsQuery}`} variant="outline">
+              <MapPin className="size-4" aria-hidden />
+              Directions to the Arlington shop
+            </ButtonAnchor>
+          </div>
+
           <article
             className="prose-shop"
             dangerouslySetInnerHTML={{ __html: area.bodyHtml }}
@@ -95,7 +116,7 @@ export default async function ServiceAreaPage({
 
           <section className="mt-12">
             <h2 className="font-display text-2xl font-bold uppercase tracking-tight">
-              What we do for {area.name}
+              Which service do you need?
             </h2>
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
               {popular.map((service) => (
@@ -106,7 +127,8 @@ export default async function ServiceAreaPage({
                   >
                     <service.icon className="size-5 shrink-0 text-brand-600" aria-hidden />
                     <span className="min-w-0 flex-1 text-sm font-semibold text-ink-800">
-                      {service.name}
+                      {concerns[service.slug]}
+                      <span className="mt-1 block font-normal text-ink-600">{service.name}</span>
                     </span>
                     <ArrowRight
                       className="size-4 shrink-0 text-ink-400 transition-transform group-hover:translate-x-0.5"
